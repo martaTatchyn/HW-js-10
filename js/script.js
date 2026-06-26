@@ -87,8 +87,10 @@ const newTime = document.querySelector(".timer");
 let seconds = null;
 
 submitBtn.addEventListener("click", () => {
-  seconds = timeInput.value;
-  submitBtn.disabled = true;
+  if (timeInput.value !== "" && timeInput.value >= 0 && timeInput.value) {
+    seconds = timeInput.value;
+    submitBtn.disabled = true;
+  }
 });
 
 let timerId = setInterval(() => {
